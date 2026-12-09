@@ -1,6 +1,6 @@
 """사이트 RSS(rss.xml)를 다시 만듭니다. 네이버 서치어드바이저 'RSS 제출'용.
 
-guide/index.html 카드 목록(최신순)과 입시 정보 페이지를 읽어 최신 30개를 넣습니다.
+guide/index.html 카드 목록(최신순)을 읽어 최신 30개를 넣습니다.
 update_guide_links.py 를 실행하면 자동으로 함께 실행됩니다.
 """
 import re
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sonkr0403.kr"
 KST = timezone(timedelta(hours=9))
 CARD = re.compile(r'<a class="gcard" href="(/guide/([^/"]+)/)"><span class="chip">([^<]*)</span><b>([^<]*)</b>')
-EXTRA = ["admission/nursing-graduate"]
+EXTRA = []  # 입시 정보는 검색 비노출(noindex)이라 RSS에서도 제외
 
 
 def meta(path):
