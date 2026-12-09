@@ -37,3 +37,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import update_rss  # RSS도 함께 갱신
+    update_rss.main()
