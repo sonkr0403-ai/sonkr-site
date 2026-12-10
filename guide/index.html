@@ -40,6 +40,7 @@
 
   <!-- 새 가이드는 이 목록 맨 위에 추가합니다 -->
   <div class="cards" id="guides">
+    <a class="gcard" href="/guide/beauty-license/"><span class="chip">미용</span><b>비전공자도 미용종합면허증 딸 수 있을까요?</b><span class="d">미용학 전문학사로 취득, 준비 순서와 신청 시기</span></a>
     <a class="gcard" href="/guide/social-worker-by-education/"><span class="chip">사회복지사</span><b>사회복지사2급자격증 취득방법, 고졸과 대졸은 이렇게 달라요</b><span class="d">취득조건·학력별 준비 과정 비교</span></a>
     <a class="gcard" href="/guide/nursing-capital-area/"><span class="chip">간호학과</span><b>성적 낮아도 수도권 간호학과 가는 방법</b><span class="d">대졸자전형·편입 조건, 높은 경쟁률에 맞춘 성적 준비</span></a>
     <a class="gcard" href="/guide/nursing-no-suneung/"><span class="chip">간호학과</span><b>수능·내신 없이 전문대 간호학과 가는 방법</b><span class="d">대졸자전형·편입 지원 자격, 학점은행제 준비</span></a>
@@ -70,7 +71,7 @@
 (function(){
   var MAP=[['tech',/산업기사|기사|기능사/],
            ['transfer',/편입|대졸자|간호|물리치료|방사선|임상병리|치위생|작업치료|응급구조|보건/],
-           ['license',/사회복지|보육|청소년|평생교육|자격증/],
+           ['license',/사회복지|보육|청소년|평생교육|자격증|미용|면허/],
            ['degree',/학점은행제|학력|학사|대학원|고졸/]];
   var LIMIT=5,cards=[].slice.call(document.querySelectorAll('#guides .gcard')),btns=document.querySelectorAll('.gtabs button'),more=document.getElementById('gmore'),cur='all',open=false;
   cards.forEach(function(c){var t=(c.querySelector('.chip')||{}).textContent||'';c.dataset.cat='etc';for(var i=0;i<MAP.length;i++){if(MAP[i][1].test(t)){c.dataset.cat=MAP[i][0];break}}});
