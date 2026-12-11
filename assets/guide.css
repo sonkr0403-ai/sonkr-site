@@ -192,3 +192,23 @@ a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗
 .video .yt .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(0,0,0,.72);transition:background .15s}
 .video .yt .play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
 .video .yt:hover .play,.video .yt:focus-visible .play{background:#c4302b}
+
+/* 데스크톱 사이드바: 목차 + 상담 카드 (guide.js 가 만듦). 휴대폰·태블릿은 기존 한 줄 배치 */
+.rail{display:none}
+@media(min-width:1080px){
+.has-rail main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.has-rail .gcol{max-width:760px}
+.has-rail .gcol>.toc{display:none}
+.rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;padding-top:8px}
+.rtoc{border:1px solid var(--line);border-radius:16px;padding:18px 18px 12px;font-size:15px;background:var(--card)}
+.rtoc b{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
+.rtoc ol{list-style:none;margin:0;padding:0}
+.rtoc li{margin:0}
+.rtoc a{display:block;padding:7px 10px;margin:0 -10px;border-radius:8px;color:var(--mute);text-decoration:none;line-height:1.45;border-left:3px solid transparent}
+.rtoc a:hover{color:var(--ink);background:var(--surface)}
+.rtoc a[aria-current]{color:var(--blue);font-weight:700;background:var(--sky);border-left-color:var(--blue)}
+.rcta{border-radius:16px;padding:20px;background:var(--surface);border:1px solid var(--line)}
+.rcta b{display:block;font-size:17px;line-height:1.4}
+.rcta p{font-size:14px;color:var(--mute);margin:8px 0 14px;line-height:1.55}
+.rcta .btn{width:100%;font-size:16px;padding:0 14px}
+}
