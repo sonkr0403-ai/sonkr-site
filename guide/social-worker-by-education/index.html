@@ -53,7 +53,7 @@
 <header><nav>
   <a class="brand" href="/"><img src="/assets/logo.png" alt="소니의 학습나침반" width="91" height="42"><small>학점은행제 컨설팅</small></a>
   <a class="navlink" href="/guide/">학습 가이드</a>
-  <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="btn main kakao" href="#cta">카톡 상담</a>
 </nav></header>
 
 <main>
@@ -128,12 +128,23 @@
     <details><summary>대졸이면 준비 과정이 줄어드나요?</summary><p>네. 학력 조건이 이미 돼서 관련 과목만 이수하면 돼요. 대학에서 들은 관련 과목이 있으면 그 과목은 빼고 나머지만 들으면 돼요.</p></details>
     <details><summary>대학교를 중퇴했으면요?</summary><p>고졸과 같은 과정이지만, 이전 대학에서 이수한 학점을 활용할 수 있어요.</p></details>
     <details><summary>국가고시가 있나요?</summary><p>1급과 달리 2급은 현재 국가고시 없이 조건만 갖추면 신청할 수 있어요.</p></details>
-    <details><summary>상담 비용이 있나요?</summary><p>상담과 학습 관리에는 별도의 비용이 없습니다.</p></details>
+    <details><summary>상담 비용이 있나요?</summary><p>상담과 학습 관리에는 별도의 비용이 없습니다. 교육부 인가 평생교육원에 소속되어 교육원에서 급여를 받으며 일하고 있어서, 상담이나 관리에 따로 비용을 받지 않아요.</p></details>
   </article>
 
-  <section class="cta">
+  <aside class="author" aria-label="이 글을 쓴 사람">
+    <span class="mark" aria-hidden="true">소</span>
+    <div>
+      <span class="k">이 글을 쓴 사람</span>
+      <b>소니의 학습나침반</b>
+      <p>교육부 인가 평생교육원 소속 학습 담당자예요. 2021년 1월부터 학점은행제 학습자의 상담과 학습 관리를 맡고 있어요.</p>
+      <p class="why">상담·관리 비용이 없는 이유: 교육원에 소속되어 교육원에서 급여를 받으며 일하기 때문에, 상담이나 관리에 따로 비용을 받지 않아요.</p>
+    </div>
+  </aside>
+
+  <section class="cta" id="cta">
     <h2>내 학력 기준으로 어떤 과목을 들어야 할까요?</h2>
     <p>최종학력, 대학에서 들은 과목(성적증명서), 원하는 취득 시기를 알려 주시면 현재 기준으로 들어야 할 과목과 과정을 하나씩 정리해 드려요. 상담·관리 비용은 없어요.</p>
+    <p class="hours">연락이 잘 되는 시간: 평일 오전 10시 ~ 오후 7시 (점심시간 오후 1시 ~ 2시). 야간·주말에는 답변이 늦어질 수 있어요.</p>
     <div class="row">
       <a class="btn main" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
       <a class="btn line" href="/">소니의 학습나침반 소개</a>
@@ -157,8 +168,15 @@
     <a href="/guide/hazardous-materials/"><small>산업기사</small>위험물산업기사 응시자격, 비전공자·무경력이면 이렇게 준비해요</a>
   </div>
   <!-- guides:end -->
+  <a class="btn main kakao mbar off" href="#cta">카톡 상담</a>
 </main>
 
 <footer>© 소니의 학습나침반 · 학점은행제 교육 컨설팅<br><a href="/">홈</a> · <a href="/guide/">학습 가이드</a> · <a href="https://blog.naver.com/sonkr0403" target="_blank" rel="noopener">Blog</a> · <a href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener">YouTube</a></footer>
+<script>
+// 휴대폰: 아래쪽 상담 박스가 화면에 보이면 떠 있는 버튼을 숨김
+(function(){var b=document.querySelector('.mbar'),c=document.getElementById('cta');if(!b||!c)return;
+if(!('IntersectionObserver' in window)){b.classList.remove('off');return;}
+new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting);}).observe(c);})();
+</script>
 </body>
 </html>
