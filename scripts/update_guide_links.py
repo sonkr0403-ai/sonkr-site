@@ -5,11 +5,13 @@ guide/index.html 의 카드 목록을 읽어, 각 가이드 페이지의
 새 가이드를 추가한 뒤 한 번 실행하세요:  python3 scripts/update_guide_links.py
 
 같은 분류 이름(chip) → 같은 분야(GROUPS) → 나머지 순서로, 각 묶음 안에서는 최신 글부터 4개를 고릅니다.
+이 칸 밖(본문, '같이 보면 좋은 글')에 이미 링크된 가이드는 다시 고르지 않습니다.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+GUIDE_HREF = re.compile(r'href="/guide/([^/"]+)/"')
 CARD = re.compile(r'<a class="gcard" href="(/guide/([^/"]+)/)"><span class="chip">([^<]*)</span><b>([^<]*)</b>')
 START, END = "<!-- guides:start -->", "<!-- guides:end -->"
 
@@ -30,8 +32,8 @@ def group(chip):
     return "etc"
 
 
-def related(cards, slug, chip, n=4):
-    others = [c for c in cards if c[1] != slug]
+def related(cards, slug, chip, exclude=(), n=4):
+    others = [c for c in cards if c[1] != slug and c[1] not in exclude]
     same_chip = [c for c in others if c[2] == chip]
     same_group = [c for c in others if c[2] != chip and group(c[2]) == group(chip)]
     rest = [c for c in others if group(c[2]) != group(chip)]
@@ -44,7 +46,9 @@ def main():
         page = ROOT / "guide" / slug / "index.html"
         if not page.exists():
             continue
-        others = related(cards, slug, chip)
+        html = page.read_text(encoding="utf-8")
+        outside = re.sub(re.escape(START) + r".*?" + re.escape(END), "", html, flags=re.S)
+        others = related(cards, slug, chip, exclude=set(GUIDE_HREF.findall(outside)))
         if not others:
             continue
         links = "\n".join(
@@ -52,7 +56,6 @@ def main():
         )
         block = (f'{START}\n  <h2 style="font-size:24px;margin:44px 0 0">다른 학습 가이드</h2>\n'
                  f'  <div class="more">\n{links}\n  </div>\n  {END}')
-        html = page.read_text(encoding="utf-8")
         if START in html:
             html = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, html, flags=re.S)
         else:
