@@ -169,8 +169,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw
 .vid .play::after{content:"";position:absolute;left:18px;top:9px;border-left:11px solid #fff;border-block:7px solid transparent}
 .vid .tag{font-size:15px;color:var(--mute)}
 .vid b{font-size:18px;line-height:1.4}
-.rcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-@media(max-width:960px){.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.rcards{grid-template-columns:minmax(0,1fr)}}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:800px){.rcards{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.rcards{grid-template-columns:minmax(0,1fr)}}
 .rcard{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;min-height:170px;transition:transform .2s,box-shadow .2s}
 a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50,60,.45)}
 .rcard b{font-size:18px;line-height:1.45}
@@ -279,8 +279,6 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <aside class="me" data-r aria-label="담당자">
       <div class="me-top"><span class="mono" aria-hidden="true">소</span><div><b>소니의 학습나침반</b><span>학점은행제 학습 담당자</span></div></div>
       <dl>
-        <div><dt>경력</dt><dd>2021년부터 학점은행제 학습 담당자</dd></div>
-        <div><dt>비용</dt><dd>상담·관리 비용 없음</dd></div>
         <div><dt>함께하는 범위</dt><dd>처음 상담부터 학위·자격증 취득과 원서 준비까지</dd></div>
         <div><dt>상담 방법</dt><dd>카카오톡 1:1 오픈채팅, 닉네임으로 들어오셔도 괜찮아요</dd></div>
       </dl>
@@ -344,6 +342,19 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
   </div>
 </section>
 
+<section class="band" id="guide" style="padding-top:0">
+  <div class="wrap">
+    <span class="label">학습 가이드</span>
+    <h2>궁금한 길을 글로 정리했어요</h2>
+    <div class="gcards">
+      <a class="gcard" href="/guide/beauty-license/"><span class="chip">미용</span><b>비전공자도 미용종합면허증 딸 수 있을까요?</b><span class="d">미용학 전문학사로 취득, 준비 순서와 신청 시기</span></a>
+      <a class="gcard" href="/guide/social-worker-by-education/"><span class="chip">사회복지사</span><b>사회복지사2급자격증 취득방법, 고졸과 대졸은 이렇게 달라요</b><span class="d">취득조건·학력별 준비 과정 비교</span></a>
+      <a class="gcard" href="/guide/nursing-capital-area/"><span class="chip">간호학과</span><b>성적 낮아도 수도권 간호학과 가는 방법</b><span class="d">대졸자전형·편입 조건, 높은 경쟁률에 맞춘 성적 준비</span></a>
+    </div>
+    <a class="btn line" href="/guide/" style="margin-top:20px">학습 가이드 전체 보기</a>
+  </div>
+</section>
+
 <section class="band" id="stories" style="padding-top:0">
   <div class="wrap">
     <span class="label">상담 사례 글</span>
@@ -352,7 +363,6 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224389454887" target="_blank" rel="noopener"><span class="chip">보육교사</span><b>보육교사2급 취득까지 광주에서 함께한 실제 과정</b><span class="more">블로그에서 읽기 ↗</span></a>
       <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224361997406" target="_blank" rel="noopener"><span class="chip">편입</span><b>학점은행제로 편입 준비한 실제 과정, 합격까지 함께한 이야기</b><span class="more">블로그에서 읽기 ↗</span></a>
       <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224353480946" target="_blank" rel="noopener"><span class="chip">군 복무</span><b>군 복무 중 학점은행제, 처음부터 학위 취득까지 함께했습니다</b><span class="more">블로그에서 읽기 ↗</span></a>
-      <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224338290903" target="_blank" rel="noopener"><span class="chip">미용학</span><b>학점은행제 미용학 수강부터 취득까지 함께한 이야기</b><span class="more">블로그에서 읽기 ↗</span></a>
       <div data-r class="rcard blogcard" id="blogStrip">
         <b>더 많은 이야기는 블로그에서</b>
         <p>편입, 보육교사, 미용학, 군 복무 중 학위까지 상담 과정과 준비 방법을 꾸준히 정리하고 있어요.</p>
@@ -377,19 +387,6 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <a data-r class="vid" href="https://www.youtube.com/watch?v=68z8ZqTSmzQ" target="_blank" rel="noopener"><span class="play"></span><span class="tag">산업기사</span><b>건설안전산업기사 응시자격 빠르게 갖추고 싶다면 (고졸, 비전공자 포함)</b></a>
     </div>
     <a class="btn line" href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener" style="margin-top:24px">유튜브 채널 전체 영상 보기</a>
-  </div>
-</section>
-
-<section class="band" id="guide">
-  <div class="wrap">
-    <span class="label">학습 가이드</span>
-    <h2>궁금한 길을 글로 정리했어요</h2>
-    <div class="gcards">
-      <a class="gcard" href="/guide/beauty-license/"><span class="chip">미용</span><b>비전공자도 미용종합면허증 딸 수 있을까요?</b><span class="d">미용학 전문학사로 취득, 준비 순서와 신청 시기</span></a>
-      <a class="gcard" href="/guide/social-worker-by-education/"><span class="chip">사회복지사</span><b>사회복지사2급자격증 취득방법, 고졸과 대졸은 이렇게 달라요</b><span class="d">취득조건·학력별 준비 과정 비교</span></a>
-      <a class="gcard" href="/guide/nursing-capital-area/"><span class="chip">간호학과</span><b>성적 낮아도 수도권 간호학과 가는 방법</b><span class="d">대졸자전형·편입 조건, 높은 경쟁률에 맞춘 성적 준비</span></a>
-    </div>
-    <a class="btn line" href="/guide/" style="margin-top:20px">학습 가이드 전체 보기</a>
   </div>
 </section>
 

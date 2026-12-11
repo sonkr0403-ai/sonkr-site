@@ -49,12 +49,13 @@ article h3{font-size:21px;margin:26px 0 10px}
 article ul,article ol{padding-left:22px;margin:0 0 16px}
 article li{margin-bottom:6px}
 .tbl{overflow-x:auto;margin:0 0 18px}
-table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:12px;overflow:hidden;overflow:clip}
 th,td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
 th{background:var(--sky);font-weight:700}
 .check{list-style:none;padding:0}
 .check li{position:relative;padding-left:30px;margin-bottom:10px}
-.check li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:5px;border:2px solid var(--blue)}
+/* 체크 목록 표시: 누르는 칸처럼 보이지 않게 연한 원 안의 체크 표시 */
+.check li::before{content:"✓";content:"✓"/"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:13px;font-weight:800;line-height:20px;text-align:center}
 .note{font-size:15px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin:18px 0}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:16px 32px 16px 0;font-weight:500;position:relative}
@@ -190,7 +191,10 @@ a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗
 /* 표: 휴대폰에서 칸이 너무 좁아지지 않게, 넘치면 '옆으로 밀어서 보기' 안내 */
 .tbl-hint{font-size:14px;color:var(--mute);margin:0 0 6px;text-align:right}
 @media(max-width:600px){table{font-size:15px}th,td{padding:10px 12px}
-.tbl table:has(tr>:nth-child(4)){min-width:28em}.tbl table:has(tr>:nth-child(5)){min-width:35em}}
+.tbl table:has(tr>:nth-child(4)){min-width:28em}.tbl table:has(tr>:nth-child(5)){min-width:35em}
+/* 옆으로 밀어도 첫 열(행 제목)은 왼쪽에 고정 */
+.tbl tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 var(--line)}
+.tbl td:first-child{background:var(--card)}}
 
 /* 영상: 처음엔 썸네일만, 누르면 재생 */
 .video .yt{position:absolute;inset:0;display:block;color:#fff}
