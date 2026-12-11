@@ -170,7 +170,6 @@ footer a{color:var(--mute)}
 .author b{display:block;font-size:19px;margin-bottom:6px}
 .author p{font-size:16px;margin:0 0 8px;color:var(--ink)}
 .author p:last-child{margin:0}
-.author .why{color:var(--mute);font-size:15px}
 @media(max-width:600px){.author{grid-template-columns:minmax(0,1fr);gap:10px;padding:20px}}
 
 /* 상담 박스: 보내실 것·연락 시간 */
