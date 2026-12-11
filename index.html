@@ -35,39 +35,40 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css"></noscript>
 <style>
 /* VOICE: 차분하고 믿음직한 1:1 상담가, 과장 없이 구체적으로
-   IDEA: 상담 때 함께 펼쳐 보는 '학습설계표' 한 장
-   PICTURE: 겹쳐 놓은 설계표 카드 — 목표, 학점 진행 막대, 확인 목록
-   COLOUR and TYPE: '소니의 학습나침반' 로고의 청록·민트, 전구의 노랑 포인트 / IBM Plex Sans KR
-   LAYOUT: 히어로 위에 이름과 설계표, 분야 카드, 진행 방식, 후기·칼럼, FAQ, 문의 띠 */
+   IDEA: 첫 화면에서 내 분야를 바로 고르게 한다
+   PICTURE: 분야 5개 큰 선택 버튼 (각 분야 학습 가이드로 연결)
+   COLOUR and TYPE: 흰 바탕 + 로고 청록 한 가지(카톡 노랑은 카톡 버튼에만) / Pretendard (사이트 안 파일)
+   LAYOUT: 가운데 정렬 히어로와 분야 선택 버튼, 분야 카드, 진행 방식, 후기·칼럼, FAQ, 문의 띠 */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfcfa,#0c1a1e);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#555555,#bdbdbd);
---blue:light-dark(#1f6f86,#2b8aa3);--sky:light-dark(#e2f2ee,#132b30);--card:light-dark(#ffffff,#12262b);
---line:light-dark(#d8e6e3,#22403f);--coral:#f5a623;--mint:#5bb5a2;
---blue-bg:light-dark(#1f6f86,#1b6275);--ring:light-dark(#0b4f5e,#8fd8e6);--halo:light-dark(#ffffff,#0c1a1e)}
+/* 색: 흰 바탕 + 청록 한 가지. 카카오 노랑은 카톡 버튼에만 */
+--bg:light-dark(#ffffff,#0e1619);--ink:light-dark(#1c2730,#edf1f3);--mute:light-dark(#5f6b76,#b3bdc5);
+--blue:light-dark(#17717f,#5fc0cf);--sky:light-dark(#eef4f5,#16252b);--card:light-dark(#ffffff,#141f24);
+--line:light-dark(#e3e8eb,#263840);--surface:light-dark(#f5f7f8,#121c21);--mint:light-dark(#9cd3cb,#2c5f5a);
+--blue-bg:light-dark(#17717f,#17606e);--ring:light-dark(#0b4f5e,#8fd8e6);--halo:light-dark(#ffffff,#0e1619)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:0}
+h1,h2,h3{margin:0;line-height:1.28;text-wrap:balance;font-family:inherit;font-weight:700;letter-spacing:-.025em}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
 h3{font-size:20px}
 p{margin:0 0 12px;text-wrap:pretty}
 .lead{color:var(--mute);max-width:62ch;font-size:18px}
 .label{display:inline-block;font-size:15px;font-weight:500;color:var(--blue);margin-bottom:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
 /* 카톡 오픈채팅 버튼: 새 창(앱)으로 열린다는 표시 */
 a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗"/"";font-weight:700;margin-left:-2px}
-.btn.main{background:var(--coral);color:#1a0d08}
+.btn.main{background:var(--blue-bg);color:#fff}
 .btn.line{border-color:currentColor}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 .btn svg{width:20px;height:20px;flex:none}
@@ -75,50 +76,35 @@ a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
 .brand{font-weight:700;text-decoration:none;font-size:18px;margin-right:auto}
-.brand{display:flex;align-items:center;gap:8px}.mark{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.mark path{fill:var(--coral);stroke:var(--coral)}
+.brand{display:flex;align-items:center;gap:8px}.mark{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.mark path{fill:var(--blue);stroke:var(--blue)}
 .brand small{font-weight:400;color:var(--mute);margin-left:6px;font-size:15px}
 .menu{display:flex;gap:18px;flex-wrap:wrap}
 .menu a{text-decoration:none;font-size:16px;color:var(--mute);padding:6px 0}
 .menu a:hover{color:var(--ink)}
 @media(max-width:760px){nav{gap:8px 12px;padding-bottom:6px}.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none;padding-bottom:4px}.menu::-webkit-scrollbar{display:none}.menu a{white-space:nowrap;padding:4px 0;flex:none}.brand small{display:none}html{scroll-padding-top:120px}}
-/* hero */
-.hero{color:#1a1a1a;background:linear-gradient(90deg,rgba(255,255,255,.88) 0,rgba(255,255,255,.7) 42%,rgba(255,255,255,.15) 70%,rgba(255,255,255,0)),url("/assets/hero.webp") center/cover no-repeat #f3faf8}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.2;margin:8px 0 18px}
-.hero .who{font-size:17px;color:#1f6f86;font-weight:500}
-.hero p.sub{font-size:19px;line-height:1.65;color:#444444;max-width:42ch;margin-bottom:28px}
-.hero .btn.line{color:#1a1a1a;background:rgba(255,255,255,.7)}
-.free{margin:16px 0 0;font-size:16px;font-weight:500;color:#1f6f86}
-.prep-hint{margin:6px 0 0;font-size:15px;color:var(--mute)}
+/* hero: 가운데 정렬 제목 + 분야 5개 큰 선택 버튼 */
+.hero{text-align:center;border-bottom:1px solid var(--line);padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:10px 0 0}
+.hero .who{font-size:16px;color:var(--blue);font-weight:600}
+.hero .cred{margin:12px 0 0;font-size:15px;color:var(--mute);font-weight:500}
+.hero p.sub{font-size:18px;line-height:1.65;color:var(--mute);max-width:36em;margin:16px auto 0}
+.picks{list-style:none;padding:0;margin:clamp(28px,4vw,40px) auto 0;max-width:1100px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-align:left}
+.picks a{height:100%;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
+.picks a:hover{border-color:var(--blue);background:var(--sky);transform:translateY(-2px)}
+.picks .ic{width:40px;height:40px;border-radius:11px;background:var(--sky);display:grid;place-items:center}
+.picks .ic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.picks b{font-size:17px;line-height:1.35}
+.picks span{font-size:14px;color:var(--mute);line-height:1.55}
+.picks a::after{content:"가이드 보기 →";content:"가이드 보기 →"/"";margin-top:auto;padding-top:4px;font-size:14px;font-weight:600;color:var(--blue)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.stage{position:relative;padding:52px 5% 18px}
-.sheet{--card:#fff;--ink:#1a1a1a;--mute:#555555;--sky:#e2f2ee;--blue:#1f6f86;--line:#d8e6e3;color-scheme:light;position:absolute;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 24px 50px -20px rgba(20,70,90,.35);padding:22px}
-.sheet.back1{inset:34px 18% 0 0;transform:rotate(-6deg);opacity:.9}
-.sheet.back2{inset:6px 0 30px 14%;transform:rotate(4deg);opacity:.95}
-.sheet.back1 b,.sheet.back2 b{font-size:15px;color:var(--mute)}
-.sheet.front{position:relative;inset:auto;animation:rise .8s ease-out both}
-@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.sheet .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
-.sheet .top span{font-size:15px;color:var(--mute)}
-.goal{font-size:20px;font-weight:700}
-.goal em{font-style:normal;color:var(--blue);box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--coral) 45%,transparent)}
-.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px;margin:9px 0}
-.row .bar{height:10px;border-radius:9px;background:var(--sky);overflow:hidden}
-.row .bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
-.row .n{text-align:right;white-space:nowrap;color:var(--mute)}
-.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px;font-size:15px}
-.checks li{display:flex;gap:9px;align-items:center}
-.checks li::before{content:"";flex:none;width:16px;height:16px;border-radius:5px;border:2px solid var(--blue)}
-.checks li.ok::before{background:var(--blue);box-shadow:inset 0 0 0 3px var(--card)}
-.note{font-size:15px;opacity:.75;margin-top:10px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:480px;width:100%;margin:0 auto}}
-@media(max-width:420px){.stage{padding:44px 2% 12px}}
-.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:2}.hero{padding-bottom:clamp(56px,8vw,110px)}
-.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,4vw,56px);fill:var(--bg);z-index:1}
-.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .ctas{justify-content:center;margin-top:clamp(24px,3vw,32px)}
+.free{margin:14px 0 0;font-size:15px;font-weight:500;color:var(--mute)}
+.prep-hint{margin:4px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:960px){.picks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.hero{text-align:left}.hero p.sub{font-size:17px;margin-left:0}.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picks li:last-child{grid-column:1/-1}.picks a{flex-direction:row;align-items:center;padding:12px;gap:10px}.picks .ic{flex:none;width:34px;height:34px}.picks span,.picks a::after{display:none}.picks b{font-size:16px}.hero .ctas{justify-content:flex-start}.hero .ctas .btn{flex:1 1 100%;justify-content:center}}
 .fields{position:relative;overflow:hidden}
 .label{display:inline-flex;align-items:center;gap:7px}
-.label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 30%,transparent)}
+.label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
 .field{transition:transform .2s,box-shadow .2s}.field:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50,60,.45)}
 .people li{border-left:4px solid var(--mint)}
 .js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -172,8 +158,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
 .vid{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:18px;padding:20px;text-decoration:none;min-height:150px;border:1px solid var(--line);transition:transform .15s}
 .vid:hover{transform:translateY(-3px)}
-.vid .play{width:44px;height:32px;border-radius:9px;background:var(--coral);position:relative}
-.vid .play::after{content:"";position:absolute;left:18px;top:9px;border-left:11px solid #1a1208;border-block:7px solid transparent}
+.vid .play{width:44px;height:32px;border-radius:9px;background:var(--blue-bg);position:relative}
+.vid .play::after{content:"";position:absolute;left:18px;top:9px;border-left:11px solid #fff;border-block:7px solid transparent}
 .vid .tag{font-size:15px;color:var(--mute)}
 .vid b{font-size:18px;line-height:1.4}
 .rcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -209,7 +195,8 @@ a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50
 .gcard b{font-size:18px;line-height:1.45}
 .gcard .d{color:var(--mute);font-size:16px}
 /* faq */
-.faq{max-width:860px}
+/* 다른 구역과 왼쪽 시작선을 맞추고, 글줄 길이만 860px로 제한 */
+.faq>*{max-width:860px}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:500;font-size:18px;position:relative;min-height:44px}
 summary::-webkit-details-marker{display:none}
@@ -247,35 +234,24 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
 
 <main id="top">
 <section class="band hero">
-  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 70 480 0 720 22S1200 60 1440 18V60H0Z"/></svg>
   <div class="wrap">
-    <div>
-      <div class="who">소니의 학습나침반 · 학점은행제 교육 컨설팅</div>
-      <h1>학위도 자격증도,<br>내 상황에 맞는 길이 있습니다</h1>
-      <p class="sub">편입·대졸자전형, 학력 개선, 사회복지사·보육교사, 산업기사·기사까지. 상황에 맞는 학습 설계를 1:1로 안내합니다.</p>
-      <div class="ctas">
-        <a class="btn main kakao" href="#contact">카카오톡으로 상담하기</a>
-        <a class="btn line" href="/guide/">학습 가이드 보기</a>
-      </div>
-      <p class="free">상담·관리 비용 없음 · 평일 오전 10시 ~ 오후 7시</p>
-      <p class="prep-hint">카톡에 최종학력·목표·희망 시기를 함께 보내 주시면 더 빠르게 안내해 드려요.</p>
+    <div class="who">소니의 학습나침반 · 학점은행제 교육 컨설팅</div>
+    <h1>학위도 자격증도,<br>내 상황에 맞는 길이 있습니다</h1>
+    <p class="cred">2021년부터 학점은행제 학습 담당자 · 상담·관리 비용 없음</p>
+    <p class="sub">편입·대졸자전형, 학력 개선, 사회복지사·보육교사, 산업기사·기사까지. 상황에 맞는 학습 설계를 1:1로 안내합니다.</p>
+    <ul class="picks" aria-label="분야별 학습 가이드">
+      <li><a href="/guide/#transfer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><b>편입·대졸자전형</b><span>학위 취득 시점과 지원 학교의 요건을 함께 맞춥니다.</span></a></li>
+      <li><a href="/guide/#degree"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></span><b>학력 개선</b><span>지금 학력에서 원하는 학위까지, 내 상황에 맞는 길을 설계합니다.</span></a></li>
+      <li><a href="/guide/#welfare"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></span><b>사회복지사·보육교사</b><span>필수 과목부터 실습, 자격증 신청까지 함께 챙깁니다.</span></a></li>
+      <li><a href="/guide/#tech"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></span><b>산업기사·기사</b><span>응시에 필요한 학력 요건을 학점으로 준비합니다.</span></a></li>
+      <li><a href="/guide/#etc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>그 외 과정</b><span>자격증과 진학까지 다양한 목표를 함께 설계합니다.</span></a></li>
+    </ul>
+    <div class="ctas">
+      <a class="btn main kakao" href="#contact">카카오톡으로 상담하기</a>
+      <a class="btn line" href="/guide/">학습 가이드 전체 보기</a>
     </div>
-    <div class="stage" aria-label="학습설계표 예시 그림">
-      <div class="sheet back1"></div>
-      <div class="sheet back2"><b>편입·대졸자전형 준비표</b></div>
-      <div class="sheet front">
-        <div class="top"><strong>학습설계표</strong><span>상담 예시</span></div>
-        <div class="goal">목표 <em>학력 개선 (고졸 → 학사)</em></div>
-        <div class="row"><span>전공</span><div class="bar"><i style="width:100%"></i></div><span class="n">60/60</span></div>
-        <div class="row"><span>교양</span><div class="bar"><i style="width:100%"></i></div><span class="n">30/30</span></div>
-        <div class="row"><span>일반선택</span><div class="bar"><i style="width:100%"></i></div><span class="n">50/50</span></div>
-        <ul class="checks">
-          <li class="ok">기존 학점·자격증 인정 확인</li>
-          <li class="ok">학기별 수강 과목 정리</li>
-          <li class="ok">학사학위 취득</li>
-        </ul>
-      </div>
-    </div>
+    <p class="free">평일 오전 10시 ~ 오후 7시</p>
+    <p class="prep-hint">카톡에 최종학력·목표·희망 시기를 함께 보내 주시면 더 빠르게 안내해 드려요.</p>
   </div>
 </section>
 
@@ -305,31 +281,26 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <article data-r class="field">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
         <h3>편입·대졸자전형</h3>
-        <p>학위 취득 시점과 지원 학교의 요건을 함께 맞춥니다.</p>
         <ul><li>간호학과 등 보건계열 학과 대졸자전형</li><li>일반편입·학사편입</li></ul>
       </article>
       <article data-r class="field">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></div>
         <h3>학력 개선</h3>
-        <p>지금 학력에서 원하는 학위까지, 내 상황에 맞는 길을 설계합니다.</p>
         <ul><li>고졸에서 전문학사, 학사까지</li><li>전문대졸에서 학사까지</li><li>직장·군 복무 중에도 가능</li></ul>
       </article>
       <article data-r class="field">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></div>
         <h3>사회복지사·보육교사</h3>
-        <p>필수 과목부터 실습, 자격증 신청까지 함께 챙깁니다.</p>
         <ul><li>사회복지사 2급</li><li>보육교사 2급</li><li>자격증 취득까지 안내</li></ul>
       </article>
       <article data-r class="field">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></div>
         <h3>산업기사·기사</h3>
-        <p>응시에 필요한 학력 요건을 학점으로 준비합니다.</p>
         <ul><li>응시자격이 안 되는 경우 준비 가능</li><li>고졸·비전공자 모두 가능</li><li>시험 일정에 맞춤 학습 설계</li></ul>
       </article>
       <article data-r class="field">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
         <h3>그 외 과정</h3>
-        <p>자격증과 진학까지 다양한 목표를 함께 설계합니다.</p>
         <ul><li>미용학, 한국어교원 등 각종 자격증</li><li>대학원 진학</li></ul>
       </article>
       <article data-r class="field more">

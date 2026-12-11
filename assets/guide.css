@@ -1,16 +1,17 @@
 /* 학습 가이드 페이지 공통 스타일 (첫 화면 index.html 과 같은 색·글씨) */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfcfa,#0c1a1e);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#555555,#bdbdbd);
---blue:light-dark(#1f6f86,#2b8aa3);--sky:light-dark(#e2f2ee,#132b30);--card:light-dark(#ffffff,#12262b);
---line:light-dark(#d8e6e3,#22403f);--coral:#f5a623;
---blue-bg:light-dark(#1f6f86,#1b6275);--ring:light-dark(#0b4f5e,#8fd8e6);--halo:light-dark(#ffffff,#0c1a1e)}
+/* 색: 흰 바탕 + 청록 한 가지. 카카오 노랑은 카톡 버튼에만 */
+--bg:light-dark(#ffffff,#0e1619);--ink:light-dark(#1c2730,#edf1f3);--mute:light-dark(#5f6b76,#b3bdc5);
+--blue:light-dark(#17717f,#5fc0cf);--sky:light-dark(#eef4f5,#16252b);--card:light-dark(#ffffff,#141f24);
+--line:light-dark(#e3e8eb,#263840);--surface:light-dark(#f5f7f8,#121c21);
+--blue-bg:light-dark(#17717f,#17606e);--ring:light-dark(#0b4f5e,#8fd8e6);--halo:light-dark(#ffffff,#0e1619)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
 a{color:var(--blue)}
-h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance;font-family:inherit;font-weight:700;letter-spacing:-.025em}
 p{margin:0 0 14px;text-wrap:pretty}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
@@ -20,8 +21,8 @@ header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 
 :root[data-theme=dark] .brand img{background:#fff;border-radius:10px;padding:3px 8px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{background:#fff;border-radius:10px;padding:3px 8px}}
 .navlink{text-decoration:none;color:var(--mute);font-size:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent}
-.btn.main{background:var(--coral);color:#1a0d08}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent}
+.btn.main{background:var(--blue-bg);color:#fff}
 .btn.line{border-color:currentColor;color:var(--ink)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
 header nav .btn{min-height:44px;padding:0 18px;font-size:16px}
@@ -165,7 +166,7 @@ footer a{color:var(--mute)}
 
 /* 이 글을 쓴 사람 (신뢰 정보) */
 .author{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:48px 0 0}
-.author .mark{width:56px;height:56px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:400 22px/1 "Jua","Noto Sans KR",sans-serif}
+.author .mark{width:56px;height:56px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:800 22px/1 inherit}
 .author .k{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
 .author b{display:block;font-size:19px;margin-bottom:6px}
 .author p{font-size:16px;margin:0 0 8px;color:var(--ink)}
