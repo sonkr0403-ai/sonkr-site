@@ -6,6 +6,7 @@ guide/index.html 의 카드 목록을 읽어, 각 가이드 페이지의
 
 같은 분류 이름(chip) → 같은 분야(GROUPS) → 나머지 순서로, 각 묶음 안에서는 최신 글부터 4개를 고릅니다.
 이 칸 밖(본문, '같이 보면 좋은 글')에 이미 링크된 가이드는 다시 고르지 않습니다.
+'그 외 과정'(etc)은 서로 관련 없는 주제의 모음이라 같은 분야로 묶지 않습니다.
 """
 import re
 from pathlib import Path
@@ -34,9 +35,10 @@ def group(chip):
 
 def related(cards, slug, chip, exclude=(), n=4):
     others = [c for c in cards if c[1] != slug and c[1] not in exclude]
+    g = group(chip)
     same_chip = [c for c in others if c[2] == chip]
-    same_group = [c for c in others if c[2] != chip and group(c[2]) == group(chip)]
-    rest = [c for c in others if group(c[2]) != group(chip)]
+    same_group = [c for c in others if c[2] != chip and g != "etc" and group(c[2]) == g]
+    rest = [c for c in others if c not in same_chip and c not in same_group]
     return (same_chip + same_group + rest)[:n]
 
 
