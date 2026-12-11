@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1619" media="(prefers-color-scheme: dark)">
 <meta name="naver-site-verification" content="7e271319c1a94a2bced032d0840b9ed478a5395d" />
 <title>소니의 학습나침반 | 학점은행제 컨설팅</title>
 <meta name="description" content="학점은행제 교육 컨설팅 소니의 학습나침반. 편입·대졸자전형, 학력 개선, 사회복지사·보육교사, 산업기사·기사 응시자격까지 학습자 상황에 맞춘 학습 설계를 1:1로 안내합니다.">
@@ -42,7 +44,7 @@
    IDEA: 첫 화면에서 내 분야를 바로 고르게 한다
    PICTURE: 분야 5개 큰 선택 버튼 (각 분야 학습 가이드로 연결)
    COLOUR and TYPE: 흰 바탕 + 로고 청록 한 가지(카톡 노랑은 카톡 버튼에만) / Pretendard (사이트 안 파일)
-   LAYOUT: 가운데 정렬 히어로와 분야 선택 버튼, 분야 카드, 진행 방식, 후기·칼럼, FAQ, 문의 띠 */
+   LAYOUT: 가운데 정렬 히어로와 분야 선택 버튼, 분야 카드, 진행 방식, 상담 사례 글, FAQ, 문의 띠 */
 :root{color-scheme:light dark;
 /* 색: 흰 바탕 + 청록 한 가지. 카카오 노랑은 카톡 버튼에만 */
 --bg:light-dark(#ffffff,#0e1619);--ink:light-dark(#1c2730,#edf1f3);--mute:light-dark(#5f6b76,#b3bdc5);
@@ -76,12 +78,12 @@ a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
 .brand{font-weight:700;text-decoration:none;font-size:18px;margin-right:auto}
-.brand{display:flex;align-items:center;gap:8px}.mark{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.mark path{fill:var(--blue);stroke:var(--blue)}
+.brand{display:flex;align-items:center;gap:8px;min-height:44px}.mark{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.mark path{fill:var(--blue);stroke:var(--blue)}
 .brand small{font-weight:400;color:var(--mute);margin-left:6px;font-size:15px}
 .menu{display:flex;gap:18px;flex-wrap:wrap}
 .menu a{text-decoration:none;font-size:16px;color:var(--mute);padding:6px 0}
 .menu a:hover{color:var(--ink)}
-@media(max-width:760px){nav{gap:8px 12px;padding-bottom:6px}.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none;padding-bottom:4px}.menu::-webkit-scrollbar{display:none}.menu a{white-space:nowrap;padding:4px 0;flex:none}.brand small{display:none}html{scroll-padding-top:120px}}
+@media(max-width:760px){nav{gap:0 12px;padding-bottom:0}.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none;padding-bottom:0}.menu::-webkit-scrollbar{display:none}.menu a{white-space:nowrap;padding:0;flex:none;min-height:44px;display:inline-flex;align-items:center}.brand small{display:none}html{scroll-padding-top:120px}}
 /* hero: 가운데 정렬 제목 + 분야 5개 큰 선택 버튼 */
 .hero{text-align:center;border-bottom:1px solid var(--line);padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
 .hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:10px 0 0}
@@ -106,17 +108,22 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw
 .label{display:inline-flex;align-items:center;gap:7px}
 .label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
 .field{transition:transform .2s,box-shadow .2s}.field:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50,60,.45)}
-.people li{border-left:4px solid var(--mint)}
 .js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js [data-r].in{opacity:1;transform:none}
 .js .field[data-r].in:hover{transform:translateY(-4px);transition-duration:.2s}
 @media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.people{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.people li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.people b{display:block;margin-bottom:2px}
-.people span{color:var(--mute);font-size:16px}
+.about .wrap{align-items:center}
+.me{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.me-top{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.me .mono{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:21px}
+.me-top b{display:block;font-size:19px;line-height:1.35}.me-top span{font-size:15px;color:var(--mute)}
+.me dl{margin:16px 0 0;display:grid;gap:12px}
+.me dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.me dt{font-size:15px;font-weight:600;color:var(--blue)}.me dd{margin:0;font-size:16px}
+@media(max-width:420px){.me dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.field .for{font-size:15px;color:var(--mute);margin:0}.field .for b{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px}
 @media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 /* fields */
 .fields{background:var(--sky)}
@@ -175,6 +182,8 @@ a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50
 .rcard.blogcard p{margin:0;font-size:16px;opacity:.9}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .rcard.blogcard .btn.line{color:#fff}
+/* 진한 청록 카드·띠 안의 주 버튼(카톡 제외): 흰 바탕 */
+.rcard.blogcard .btn.main:not(.kakao):not([href*="open.kakao.com"]),.ncard.nmore .btn.main:not(.kakao):not([href*="open.kakao.com"]),.field.more .btn.main:not(.kakao):not([href*="open.kakao.com"]),.contact .btn.main:not(.kakao):not([href*="open.kakao.com"]){background:#fff;color:#17414c;border-color:#fff}
 .newposts{margin-top:36px}
 .subh{font-size:22px;margin-bottom:14px}
 .ncards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -184,7 +193,7 @@ a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50
 .ncard .d{font-size:15px;color:var(--mute)}
 .ncard b{font-size:17px;line-height:1.45}
 .ncard .more{margin-top:auto;font-size:15px;color:var(--mute)}
-.ncard.nmore{background:var(--blue-bg);color:#fff}.ncard.nmore:hover{transform:none}.ncard.nmore .d{color:#fff;opacity:.9}.ncard.nmore .row2{margin-top:auto;gap:6px}.ncard.nmore .btn{min-height:40px;padding:0 14px;font-size:15px}.ncard.nmore .btn.line{color:#fff}
+.ncard.nmore{background:var(--blue-bg);color:#fff}.ncard.nmore:hover{transform:none}.ncard.nmore .d{color:#fff;opacity:.9}.ncard.nmore .row2{margin-top:auto;gap:6px}.ncard.nmore .btn{min-height:44px;padding:0 14px;font-size:15px}.ncard.nmore .btn.line{color:#fff}
 .vid .thumb{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sky);margin-bottom:4px}
 .vid .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -218,6 +227,9 @@ details p{color:var(--mute);padding:0 0 18px}
 @media(max-width:600px){.hours{flex-direction:column}}
 .hours small{flex-basis:100%;font-size:15px;opacity:.8}
 .mbar{display:none}
+/* 본문 바로가기: 키보드로 Tab 하면 왼쪽 위에 나타남 */
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--blue-bg);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 
 /* 카카오톡 버튼: 카카오 노란색 + 말풍선 아이콘 */
 .btn.kakao,a.btn[href*="open.kakao.com"]{background:#FEE500;color:#191919;border-color:#FEE500}.btn.kakao::before,a.btn[href*="open.kakao.com"]::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233A1D1D' d='M16 6C9.4 6 4 10.2 4 15.4c0 3.3 2.2 6.2 5.6 7.9l-1.2 4.4c-.1.4.3.7.7.5l5.2-3.4c.6.1 1.1.1 1.7.1 6.6 0 12-4.2 12-9.4S22.6 6 16 6z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -226,10 +238,11 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
 </style>
 </head>
 <body>
+<a class="skip" href="#top">본문 바로가기</a>
 <header><nav>
   <a class="brand" href="#top"><img class="logo" src="/assets/logo.png" alt="소니의 학습나침반" width="106" height="49"><small>학점은행제 컨설팅</small></a>
   <div class="menu"><a href="#about">소개</a><a href="#fields">상담 분야</a><a href="/guide/">학습 가이드</a></div>
-  <a class="btn main kakao" href="#contact" style="min-height:44px;padding:0 18px">카톡 상담</a>
+  <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카톡 상담 (새 창에서 카카오톡 오픈채팅 열림)" style="min-height:44px;padding:0 18px">카톡 상담</a>
 </nav></header>
 
 <main id="top">
@@ -240,14 +253,14 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <p class="cred">2021년부터 학점은행제 학습 담당자 · 상담·관리 비용 없음</p>
     <p class="sub">편입·대졸자전형, 학력 개선, 사회복지사·보육교사, 산업기사·기사까지. 상황에 맞는 학습 설계를 1:1로 안내합니다.</p>
     <ul class="picks" aria-label="분야별 학습 가이드">
-      <li><a href="/guide/#transfer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><b>편입·대졸자전형</b><span>학위 취득 시점과 지원 학교의 요건을 함께 맞춥니다.</span></a></li>
-      <li><a href="/guide/#degree"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></span><b>학력 개선</b><span>지금 학력에서 원하는 학위까지, 내 상황에 맞는 길을 설계합니다.</span></a></li>
-      <li><a href="/guide/#welfare"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></span><b>사회복지사·보육교사</b><span>필수 과목부터 실습, 자격증 신청까지 함께 챙깁니다.</span></a></li>
-      <li><a href="/guide/#tech"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></span><b>산업기사·기사</b><span>응시에 필요한 학력 요건을 학점으로 준비합니다.</span></a></li>
-      <li><a href="/guide/#etc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>그 외 과정</b><span>자격증과 진학까지 다양한 목표를 함께 설계합니다.</span></a></li>
+      <li><a href="/guide/#transfer"><span class="ic" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><b>편입·대졸자전형</b><span>학위 취득 시점과 지원 학교의 요건을 함께 맞춥니다.</span></a></li>
+      <li><a href="/guide/#degree"><span class="ic" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></span><b>학력 개선</b><span>지금 학력에서 원하는 학위까지, 내 상황에 맞는 길을 설계합니다.</span></a></li>
+      <li><a href="/guide/#welfare"><span class="ic" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></span><b>사회복지사·보육교사</b><span>필수 과목부터 실습, 자격증 신청까지 함께 챙깁니다.</span></a></li>
+      <li><a href="/guide/#tech"><span class="ic" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></span><b>산업기사·기사</b><span>응시에 필요한 학력 요건을 학점으로 준비합니다.</span></a></li>
+      <li><a href="/guide/#etc"><span class="ic" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>그 외 과정</b><span>자격증과 진학까지 다양한 목표를 함께 설계합니다.</span></a></li>
     </ul>
     <div class="ctas">
-      <a class="btn main kakao" href="#contact">카카오톡으로 상담하기</a>
+      <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기 (새 창에서 카카오톡 오픈채팅 열림)">카카오톡으로 상담하기</a>
       <a class="btn line" href="/guide/">학습 가이드 전체 보기</a>
     </div>
     <p class="free">평일 오전 10시 ~ 오후 7시</p>
@@ -263,13 +276,15 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <p class="lead">2021년부터 전문 학습 담당자로 일하며 학습자들의 과정을 곁에서 도와 왔습니다. 무조건 빠른 방법을 권하기보다, 지금 학력과 생활 일정, 목표를 먼저 듣고 그 상황에 맞는 계획을 세웁니다. 결국 내게 맞는 길이 가장 빠르고 수월하다고 믿기 때문입니다.</p>
       <p class="lead">계획을 세운 뒤에는 왜 이 과목을 듣는지, 언제 무엇을 준비해야 하는지 하나씩 설명해 드립니다. 처음 상담부터 학위·자격증 취득과 원서 준비까지 같은 사람이 끝까지 함께합니다.</p>
     </div>
-    <ul class="people">
-      <li data-r><b>편입이나 대졸자전형을 준비하는 분</b><span>편입, 대졸자전형에 지원하고 싶지만 조건이 안 되는 분</span></li>
-      <li data-r><b>학위가 필요한 고졸·전문대졸</b><span>직장이나 군 복무 중에도 전문학사, 학사까지 이어가고 싶은 분</span></li>
-      <li data-r><b>사회복지사·보육교사 자격이 필요한 분</b><span>과목 구성부터 자격증 취득까지 안내가 필요한 분</span></li>
-      <li data-r><b>산업기사·기사 응시자격이 부족한 분</b><span>고졸이나 비전공자로 응시자격을 갖춰야 하는 분</span></li>
-      <li data-r><b>대학원이나 다른 자격증을 고민하는 분</b><span>어디서부터 시작할지 함께 정리하고 싶은 분</span></li>
-    </ul>
+    <aside class="me" data-r aria-label="담당자">
+      <div class="me-top"><span class="mono" aria-hidden="true">소</span><div><b>소니의 학습나침반</b><span>학점은행제 학습 담당자</span></div></div>
+      <dl>
+        <div><dt>경력</dt><dd>2021년부터 학점은행제 학습 담당자</dd></div>
+        <div><dt>비용</dt><dd>상담·관리 비용 없음</dd></div>
+        <div><dt>함께하는 범위</dt><dd>처음 상담부터 학위·자격증 취득과 원서 준비까지</dd></div>
+        <div><dt>상담 방법</dt><dd>카카오톡 1:1 오픈채팅, 닉네임으로 들어오셔도 괜찮아요</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
 
@@ -279,34 +294,39 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <h2>이런 목표를 함께 설계합니다</h2>
     <div class="grid4">
       <article data-r class="field">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
         <h3>편입·대졸자전형</h3>
+        <p class="for"><b>이런 분께</b>편입, 대졸자전형에 지원하고 싶지만 조건이 안 되는 분</p>
         <ul><li>간호학과 등 보건계열 학과 대졸자전형</li><li>일반편입·학사편입</li></ul>
       </article>
       <article data-r class="field">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></div>
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16V11M12 16V7M17 16V4"/></svg></div>
         <h3>학력 개선</h3>
+        <p class="for"><b>이런 분께</b>학위가 필요한 고졸·전문대졸</p>
         <ul><li>고졸에서 전문학사, 학사까지</li><li>전문대졸에서 학사까지</li><li>직장·군 복무 중에도 가능</li></ul>
       </article>
       <article data-r class="field">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></div>
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c3 0 6 1.8 6 4.5"/></svg></div>
         <h3>사회복지사·보육교사</h3>
+        <p class="for"><b>이런 분께</b>과목 구성부터 자격증 취득까지 안내가 필요한 분</p>
         <ul><li>사회복지사 2급</li><li>보육교사 2급</li><li>자격증 취득까지 안내</li></ul>
       </article>
       <article data-r class="field">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></div>
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0 5 5L12 17l-3 3-5-5 3-3z"/><path d="M8 13l3 3"/></svg></div>
         <h3>산업기사·기사</h3>
+        <p class="for"><b>이런 분께</b>고졸이나 비전공자로 응시자격을 갖춰야 하는 분</p>
         <ul><li>응시자격이 안 되는 경우 준비 가능</li><li>고졸·비전공자 모두 가능</li><li>시험 일정에 맞춤 학습 설계</li></ul>
       </article>
       <article data-r class="field">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
         <h3>그 외 과정</h3>
+        <p class="for"><b>이런 분께</b>어디서부터 시작할지 함께 정리하고 싶은 분</p>
         <ul><li>미용학, 한국어교원 등 각종 자격증</li><li>대학원 진학</li></ul>
       </article>
       <article data-r class="field more">
         <h3>여기 없는 과정도 물어보세요</h3>
         <p>학점은행제로 갈 수 있는 길은 위에 적은 것보다 훨씬 많습니다. 지금 학력과 목표만 알려 주시면 가능한 방법을 함께 찾아 드립니다.</p>
-        <a class="btn main kakao" href="#contact" style="margin-top:auto;align-self:flex-start">카카오톡으로 물어보기</a>
+        <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카카오톡으로 물어보기 (새 창에서 카카오톡 오픈채팅 열림)" style="margin-top:auto;align-self:flex-start">카카오톡으로 물어보기</a>
       </article>
     </div>
   </div>
@@ -317,18 +337,17 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <span class="label">진행 방식</span>
     <h2>상담은 이렇게 진행됩니다</h2>
     <div class="steps">
-      <div data-r class="step"><div class="sic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><div class="k">먼저</div><h3>현재 상황 확인</h3><p>최종학력, 이미 가진 학점과 자격증, 목표와 희망 시기를 여쭙니다.</p></div>
-      <div data-r class="step"><div class="sic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="k">그다음</div><h3>학습설계표 작성</h3><p>남은 과목과 학기별 일정을 한 장으로 정리하고, 왜 이렇게 짰는지 하나씩 설명해 드립니다.</p></div>
-      <div data-r class="step"><div class="sic"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="k">끝까지</div><h3>일정 관리와 지원 준비</h3><p>학기마다 진행 상황을 함께 점검하고, 학위 취득 뒤 지원 준비까지 이어서 챙깁니다.</p></div>
+      <div data-r class="step"><div class="sic"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><div class="k">먼저</div><h3>현재 상황 확인</h3><p>최종학력, 이미 가진 학점과 자격증, 목표와 희망 시기를 여쭙니다.</p></div>
+      <div data-r class="step"><div class="sic"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div class="k">그다음</div><h3>학습설계표 작성</h3><p>남은 과목과 학기별 일정을 한 장으로 정리하고, 왜 이렇게 짰는지 하나씩 설명해 드립니다.</p></div>
+      <div data-r class="step"><div class="sic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="k">끝까지</div><h3>일정 관리와 지원 준비</h3><p>학기마다 진행 상황을 함께 점검하고, 학위 취득 뒤 지원 준비까지 이어서 챙깁니다.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="stories" style="padding-top:0">
   <div class="wrap">
-    <span class="label">상담 후기</span>
+    <span class="label">상담 사례 글</span>
     <h2>먼저 길을 걸은 분들의 이야기</h2>
-    <p class="lead">상담을 받은 분들이 직접 남긴 이야기를 블로그에 모아 두었어요.</p>
     <div class="rcards">
       <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224389454887" target="_blank" rel="noopener"><span class="chip">보육교사</span><b>보육교사2급 취득까지 광주에서 함께한 실제 과정</b><span class="more">블로그에서 읽기 ↗</span></a>
       <a data-r class="rcard" href="https://blog.naver.com/sonkr0403/224361997406" target="_blank" rel="noopener"><span class="chip">편입</span><b>학점은행제로 편입 준비한 실제 과정, 합격까지 함께한 이야기</b><span class="more">블로그에서 읽기 ↗</span></a>
@@ -398,7 +417,7 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <p class="hours"><b>연락이 잘 되는 시간</b><span><i>평일 오전 10시 ~ 오후 7시</i> <i>(점심시간 오후 1시 ~ 2시)</i></span><small>평일 야간과 주말에도 연락은 가능하지만 답변이 늦어질 수 있습니다. 양해 부탁드립니다.</small></p>
     </div>
     <div class="ctas">
-      <a class="btn main kakao" href="#contact">카카오톡으로 문의하기</a>
+      <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기 (새 창에서 카카오톡 오픈채팅 열림)">카카오톡으로 문의하기</a>
       <a class="btn line" href="https://www.instagram.com/sonkr_0403/" target="_blank" rel="noopener">인스타 DM</a>
     </div>
   </div>
@@ -427,14 +446,13 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       const strip=document.getElementById('blogStrip');if(strip)strip.remove();
     }
     if(f.youtube&&f.youtube.length){
-      document.querySelector('.vids').innerHTML=f.youtube.map(v=>`<a class="vid in" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"></span><span class="tag">${esc(v.date)}</span><b>${esc(v.title)}</b></a>`).join('');
+      document.querySelector('.vids').innerHTML=f.youtube.map(v=>`<a class="vid in" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></span><span class="tag">${esc(v.date)}</span><b>${esc(v.title)}</b></a>`).join('');
     }
   }).catch(()=>{});
 
   // 카카오톡 채널 주소를 아래 따옴표 안에 넣으면 모든 카카오톡 버튼이 연결됩니다. 예: https://pf.kakao.com/_xxxxx
   const KAKAO_URL = 'https://open.kakao.com/o/su1qPkUd';
   for (const a of document.querySelectorAll('.kakao')) {
-    if (a.closest('header')) continue; // 상단 버튼은 준비물 안내가 있는 #contact로 이동
     if (KAKAO_URL) { a.href = KAKAO_URL; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', a.textContent.trim() + ' (새 창에서 카카오톡 오픈채팅 열림)'); }
     else if (a.closest('#contact')) { a.textContent = '카카오톡 채널 준비 중'; a.setAttribute('aria-disabled', 'true'); }
   }
