@@ -71,9 +71,6 @@
     </ul>
   </div>
 
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/g9eG_BGylFo" title="수능 망했을 때 전문대 간호학과 가는 방법" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-  <p class="cap">영상으로 보기: 소니의 학습나침반 유튜브</p>
-
   <nav class="toc" aria-label="목차">
     <b>목차</b>
     <ol>
@@ -85,6 +82,9 @@
       <li><a href="#faq">자주 묻는 질문</a></li>
     </ol>
   </nav>
+
+  <div class="video"><a class="yt" href="https://www.youtube.com/watch?v=g9eG_BGylFo" data-yt="g9eG_BGylFo" data-title="수능 망했을 때 전문대 간호학과 가는 방법" target="_blank" rel="noopener" aria-label="영상 재생: 수능 망했을 때 전문대 간호학과 가는 방법"><img src="https://i.ytimg.com/vi/g9eG_BGylFo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play" aria-hidden="true"></span></a></div>
+  <p class="cap">영상으로 보기: 소니의 학습나침반 유튜브</p>
 
   <article>
     <h2 id="question">"내신 별로인데 간호학과 갈 방법 없나요?"</h2>
@@ -150,9 +150,9 @@
   <section class="cta" id="cta">
     <h2>나는 어떻게, 얼마나 걸릴까요?</h2>
     <p>최종학력, 이전 대학 성적, 일하는 형태, 목표 지원 시기를 알려 주시면 대졸자전형과 편입 중 맞는 길과 기간을 하나씩 정리해 드려요. 상담·관리 비용은 없어요.</p>
-    <p class="hours">연락이 잘 되는 시간: 평일 오전 10시 ~ 오후 7시 (점심시간 오후 1시 ~ 2시). 야간·주말에는 답변이 늦어질 수 있어요.</p>
+    <p class="hours">카카오톡 1:1 오픈채팅으로 연결되고, 닉네임으로 들어오셔도 괜찮아요.<br>연락이 잘 되는 시간: 평일 오전 10시 ~ 오후 7시 (점심시간 오후 1시 ~ 2시). 야간·주말에는 답변이 늦어질 수 있어요.</p>
     <div class="row">
-      <a class="btn main" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      <a class="btn main" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기 (새 창에서 카카오톡 오픈채팅 열림)">카카오톡으로 상담하기</a>
       <a class="btn line" href="/">소니의 학습나침반 소개</a>
     </div>
   </section>
@@ -167,21 +167,16 @@
   <!-- guides:start -->
   <h2 style="font-size:24px;margin:44px 0 0">다른 학습 가이드</h2>
   <div class="more">
-    <a href="/guide/beauty-license/"><small>미용</small>비전공자도 미용종합면허증 딸 수 있을까요?</a>
-    <a href="/guide/social-worker-by-education/"><small>사회복지사</small>사회복지사2급자격증 취득방법, 고졸과 대졸은 이렇게 달라요</a>
     <a href="/guide/nursing-capital-area/"><small>간호학과</small>성적 낮아도 수도권 간호학과 가는 방법</a>
-    <a href="/guide/hazardous-materials/"><small>산업기사</small>위험물산업기사 응시자격, 비전공자·무경력이면 이렇게 준비해요</a>
+    <a href="/guide/nursing-graduate-track/"><small>간호학과</small>간호대 대졸자전형, 고졸 또는 직장인은 못할까?</a>
+    <a href="/guide/nursing-admission/"><small>간호학과</small>학점은행제로 간호대 입학하는 2가지 방법</a>
+    <a href="/guide/physical-therapy/"><small>물리치료학과</small>수능·내신 부족해도 전문대 물리치료학과 가는 방법</a>
   </div>
   <!-- guides:end -->
   <a class="btn main kakao mbar off" href="#cta">카톡 상담</a>
 </main>
 
 <footer>© 소니의 학습나침반 · 학점은행제 교육 컨설팅<br><a href="/">홈</a> · <a href="/guide/">학습 가이드</a> · <a href="https://blog.naver.com/sonkr0403" target="_blank" rel="noopener">Blog</a> · <a href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener">YouTube</a></footer>
-<script>
-// 휴대폰: 아래쪽 상담 박스가 화면에 보이면 떠 있는 버튼을 숨김
-(function(){var b=document.querySelector('.mbar'),c=document.getElementById('cta');if(!b||!c)return;
-if(!('IntersectionObserver' in window)){b.classList.remove('off');return;}
-new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting);}).observe(c);})();
-</script>
+<script src="/assets/guide.js" defer></script>
 </body>
 </html>

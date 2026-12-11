@@ -22,7 +22,7 @@
 <header><nav>
   <a class="brand" href="/"><img src="/assets/logo.png" alt="소니의 학습나침반" width="91" height="42"><small>학점은행제 컨설팅</small></a>
   <a class="navlink" href="/">홈</a>
-  <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="btn main kakao" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카톡 상담 (새 창에서 카카오톡 오픈채팅 열림)">카톡 상담</a>
 </nav></header>
 
 <main>
@@ -33,10 +33,12 @@
   <div class="rfilter gtabs" role="group" aria-label="분야 선택">
     <button type="button" data-c="all" aria-pressed="true">전체</button>
     <button type="button" data-c="transfer" aria-pressed="false">편입·대졸자전형</button>
-    <button type="button" data-c="degree" aria-pressed="false">학력 개선·대학원</button>
-    <button type="button" data-c="license" aria-pressed="false">자격증</button>
+    <button type="button" data-c="degree" aria-pressed="false">학력 개선</button>
+    <button type="button" data-c="welfare" aria-pressed="false">사회복지사·보육교사</button>
     <button type="button" data-c="tech" aria-pressed="false">산업기사·기사</button>
+    <button type="button" data-c="etc" aria-pressed="false">그 외 과정</button>
   </div>
+  <p class="rlist" id="gcount" aria-live="polite"></p>
 
   <!-- 새 가이드는 이 목록 맨 위에 추가합니다 -->
   <div class="cards" id="guides">
@@ -56,34 +58,32 @@
     <a class="gcard" href="/guide/construction-safety/"><span class="chip">산업기사</span><b>건설안전산업기사 응시자격 빠르게 갖추는 방법</b><span class="d">고졸·비전공자 응시자격, 학력별 진행 과정과 기간</span></a>
     <a class="gcard" href="/guide/nursing-admission/"><span class="chip">간호학과</span><b>학점은행제로 간호대 입학하는 2가지 방법</b><span class="d">일반편입·학사편입·대졸자전형 비교, 준비 기간과 과정</span></a>
   </div>
-  <p class="gmore"><button type="button" id="gmore">더 보기</button></p>
 
   <section class="cta">
     <h2>내 상황에 맞는 길이 궁금하다면</h2>
     <p>지금 학력과 목표만 알려 주시면 가능한 방법을 함께 찾아 드려요. 상담·관리 비용은 없어요.</p>
-    <div class="row"><a class="btn main" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener">카카오톡으로 상담하기</a></div>
+    <div class="row"><a class="btn main" href="https://open.kakao.com/o/su1qPkUd" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기 (새 창에서 카카오톡 오픈채팅 열림)">카카오톡으로 상담하기</a></div>
   </section>
 </main>
 
 <footer>© 소니의 학습나침반 · 학점은행제 교육 컨설팅<br><a href="/">홈</a> · <a href="https://blog.naver.com/sonkr0403" target="_blank" rel="noopener">Blog</a> · <a href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener">YouTube</a></footer>
 <script>
-/* 분야 탭: 카드의 분류 이름(chip)으로 분야를 정해요. 새 분야 이름이 생기면 아래 목록에 추가하세요. */
+/* 분야 탭: 카드의 분류 이름(chip)으로 분야를 정해요. 홈의 "상담 분야"와 같은 다섯 갈래입니다.
+   새 분류 이름이 생기면 아래 목록에 추가하세요. 어디에도 맞지 않으면 "그 외 과정"으로 들어갑니다.
+   scripts/update_guide_links.py 의 GROUPS 도 같은 규칙이니 함께 고쳐 주세요. */
 (function(){
   var MAP=[['tech',/산업기사|기사|기능사/],
+           ['welfare',/사회복지|보육|청소년|평생교육/],
            ['transfer',/편입|대졸자|간호|물리치료|방사선|임상병리|치위생|작업치료|응급구조|보건/],
-           ['license',/사회복지|보육|청소년|평생교육|자격증|미용|면허/],
-           ['degree',/학점은행제|학력|학사|대학원|고졸/]];
-  var LIMIT=5,cards=[].slice.call(document.querySelectorAll('#guides .gcard')),btns=document.querySelectorAll('.gtabs button'),more=document.getElementById('gmore'),cur='all',open=false;
+           ['degree',/학점은행제|학력|학사|고졸/]];
+  var cards=[].slice.call(document.querySelectorAll('#guides .gcard')),btns=document.querySelectorAll('.gtabs button'),cnt=document.getElementById('gcount');
   cards.forEach(function(c){var t=(c.querySelector('.chip')||{}).textContent||'';c.dataset.cat='etc';for(var i=0;i<MAP.length;i++){if(MAP[i][1].test(t)){c.dataset.cat=MAP[i][0];break}}});
-  btns.forEach(function(b){if(b.dataset.c==='all')return;var n=cards.filter(function(c){return c.dataset.cat===b.dataset.c}).length;if(!n){b.hidden=true}});
-  function show(c){cur=c;var list=cards.filter(function(x){return c==='all'||x.dataset.cat===c});
-    cards.forEach(function(x){x.hidden=true});
-    list.forEach(function(x,i){x.hidden=!(open||c!=='all'||i<LIMIT)});
-    more.parentNode.hidden=!(c==='all'&&!open&&list.length>LIMIT);
-    more.textContent='가이드 더 보기 (+'+Math.max(list.length-LIMIT,0)+')';
+  btns.forEach(function(b){if(b.dataset.c==='all')return;var n=cards.filter(function(c){return c.dataset.cat===b.dataset.c}).length;if(!n){b.hidden=true}else{b.insertAdjacentHTML('beforeend',' <small>'+n+'</small>')}});
+  function show(c){var n=0;
+    cards.forEach(function(x){x.hidden=!(c==='all'||x.dataset.cat===c);if(!x.hidden)n++});
+    if(cnt)cnt.textContent='가이드 '+n+'개';
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false')});}
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.c);history.replaceState(null,'',b.dataset.c==='all'?location.pathname:'#'+b.dataset.c)})});
-  more.addEventListener('click',function(){open=true;show(cur)});
   var h=location.hash.slice(1);show([].some.call(btns,function(b){return b.dataset.c===h&&!b.hidden})?h:'all');
 })();
 </script>

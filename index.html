@@ -46,7 +46,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfcfa,#0c1a1e);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#555555,#bdbdbd);
 --blue:light-dark(#1f6f86,#2b8aa3);--sky:light-dark(#e2f2ee,#132b30);--card:light-dark(#ffffff,#12262b);
---line:light-dark(#d8e6e3,#22403f);--coral:#f5a623;--mint:#5bb5a2}
+--line:light-dark(#d8e6e3,#22403f);--coral:#f5a623;--mint:#5bb5a2;
+--blue-bg:light-dark(#1f6f86,#1b6275);--ring:light-dark(#0b4f5e,#8fd8e6);--halo:light-dark(#ffffff,#0c1a1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -63,7 +64,9 @@ p{margin:0 0 12px;text-wrap:pretty}
 .label{display:inline-block;font-size:15px;font-weight:500;color:var(--blue);margin-bottom:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
+/* 카톡 오픈채팅 버튼: 새 창(앱)으로 열린다는 표시 */
+a.btn[href*="open.kakao.com"][target="_blank"]::after{content:"↗";content:"↗"/"";font-weight:700;margin-left:-2px}
 .btn.main{background:var(--coral);color:#1a0d08}
 .btn.line{border-color:currentColor}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
@@ -137,7 +140,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw
 .field .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .field p{color:var(--mute);font-size:16px;margin:0}
 .field ul{margin:4px 0 0;padding-left:18px;line-height:1.8;font-size:16px}
-.field.more{background:var(--blue);color:#fff}.field.more p{color:#fff;opacity:.9}
+.field.more{background:var(--blue-bg);color:#fff}.field.more p{color:#fff;opacity:.9}
 @media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
 /* steps */
@@ -180,7 +183,7 @@ a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50
 .rcard b{font-size:18px;line-height:1.45}
 .chip{align-self:flex-start;font-size:15px;font-weight:700;color:var(--blue);background:var(--sky);padding:4px 11px;border-radius:999px}
 .rcard .more{margin-top:auto;font-size:15px;color:var(--mute)}
-.rcard.blogcard{background:var(--blue);color:#fff;border:0}
+.rcard.blogcard{background:var(--blue-bg);color:#fff;border:0}
 .rcard.blogcard{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px}.rcard.blogcard b{grid-column:1}.rcard.blogcard p{grid-column:1}.rcard.blogcard .row2{grid-column:2;grid-row:1/3;margin:0}
 @media(max-width:700px){.rcard.blogcard{grid-template-columns:minmax(0,1fr)}.rcard.blogcard .row2{grid-column:1;grid-row:auto}}
 .rcard.blogcard p{margin:0;font-size:16px;opacity:.9}
@@ -195,7 +198,7 @@ a.rcard:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(10,50
 .ncard .d{font-size:15px;color:var(--mute)}
 .ncard b{font-size:17px;line-height:1.45}
 .ncard .more{margin-top:auto;font-size:15px;color:var(--mute)}
-.ncard.nmore{background:var(--blue);color:#fff}.ncard.nmore:hover{transform:none}.ncard.nmore .d{color:#fff;opacity:.9}.ncard.nmore .row2{margin-top:auto;gap:6px}.ncard.nmore .btn{min-height:40px;padding:0 14px;font-size:15px}.ncard.nmore .btn.line{color:#fff}
+.ncard.nmore{background:var(--blue-bg);color:#fff}.ncard.nmore:hover{transform:none}.ncard.nmore .d{color:#fff;opacity:.9}.ncard.nmore .row2{margin-top:auto;gap:6px}.ncard.nmore .btn{min-height:40px;padding:0 14px;font-size:15px}.ncard.nmore .btn.line{color:#fff}
 .vid .thumb{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sky);margin-bottom:4px}
 .vid .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -252,7 +255,7 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
       <p class="sub">편입·대졸자전형, 학력 개선, 사회복지사·보육교사, 산업기사·기사까지. 상황에 맞는 학습 설계를 1:1로 안내합니다.</p>
       <div class="ctas">
         <a class="btn main kakao" href="#contact">카카오톡으로 상담하기</a>
-        <a class="btn line" href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener">유튜브 채널 보기</a>
+        <a class="btn line" href="/guide/">학습 가이드 보기</a>
       </div>
       <p class="free">상담·관리 비용 없음 · 평일 오전 10시 ~ 오후 7시</p>
       <p class="prep-hint">카톡에 최종학력·목표·희망 시기를 함께 보내 주시면 더 빠르게 안내해 드려요.</p>
@@ -411,6 +414,7 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <details><summary>이미 들은 학점이나 자격증이 있으면 어떻게 되나요?</summary><p>기존 대학 학점, 자격증 학점 인정 가능 여부를 먼저 정리합니다. 중복되거나 인정되지 않는 과목을 피해서 남은 과목만 설계하는 것이 첫 단계입니다.</p></details>
     <details><summary>산업기사·기사 응시자격이 안 되는데 준비할 수 있나요?</summary><p>네. 고졸이나 비전공자도 학점으로 응시자격을 갖출 수 있습니다. 응시하려는 종목과 등급의 학력 요건을 확인하고, 시험 일정에 맞춰 학습을 설계합니다.</p></details>
     <details><summary>상담은 어떻게 신청하나요?</summary><p>인스타그램 DM이나 카카오톡 오픈채팅으로 현재 최종학력, 목표, 희망 시기를 남겨 주세요. 확인 후 순서대로 답변드립니다.</p></details>
+    <details><summary>카카오톡 오픈채팅은 어떻게 들어가나요?</summary><p>카카오톡 버튼을 누르면 1:1 오픈채팅방이 새 창(카카오톡 앱)으로 열려요. 닉네임으로 들어오셔도 괜찮고, 상담을 진행하면서 필요할 때만 이름이나 연락처를 여쭤봐요. 평일 오전 10시 ~ 오후 7시(점심시간 오후 1시 ~ 2시)에 가장 빨리 답변드리고, 야간·주말에는 답변이 늦어질 수 있어요.</p></details>
   </div>
 </section>
 
@@ -425,8 +429,6 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
     <div class="ctas">
       <a class="btn main kakao" href="#contact">카카오톡으로 문의하기</a>
       <a class="btn line" href="https://www.instagram.com/sonkr_0403/" target="_blank" rel="noopener">인스타 DM</a>
-      <a class="btn line" href="https://blog.naver.com/sonkr0403" target="_blank" rel="noopener">블로그</a>
-      <a class="btn line" href="https://www.youtube.com/@sonkr0403" target="_blank" rel="noopener">유튜브</a>
     </div>
   </div>
 </section>
@@ -462,7 +464,7 @@ footer{padding:24px max(5vw,16px);font-size:15px;color:var(--mute);text-align:ce
   const KAKAO_URL = 'https://open.kakao.com/o/su1qPkUd';
   for (const a of document.querySelectorAll('.kakao')) {
     if (a.closest('header')) continue; // 상단 버튼은 준비물 안내가 있는 #contact로 이동
-    if (KAKAO_URL) { a.href = KAKAO_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    if (KAKAO_URL) { a.href = KAKAO_URL; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', a.textContent.trim() + ' (새 창에서 카카오톡 오픈채팅 열림)'); }
     else if (a.closest('#contact')) { a.textContent = '카카오톡 채널 준비 중'; a.setAttribute('aria-disabled', 'true'); }
   }
 }
